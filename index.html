@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Will You Be My Valentine?</title>
+<style>
+    body {
+        margin: 0;
+        height: 100vh;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        background: linear-gradient(135deg, #ffffff, #ffd6e8);
+        font-family: 'Segoe UI', cursive;
+        overflow: hidden;
+    }
+
+    .container {
+        text-align: center;
+        background: white;
+        padding: 50px;
+        border-radius: 25px;
+        box-shadow: 0 15px 40px rgba(255, 105, 180, 0.3);
+        position: relative;
+    }
+
+    h1 {
+        color: #ff4d88;
+        font-size: 32px;
+        margin-bottom: 40px;
+    }
+
+    .buttons {
+        position: relative;
+        height: 100px;
+    }
+
+    button {
+        border: none;
+        cursor: pointer;
+        border-radius: 30px;
+        transition: all 0.3s ease;
+        font-size: 18px;
+    }
+
+    #yesBtn {
+        padding: 15px 40px;
+        font-size: 22px;
+        background: #ff4d88;
+        color: white;
+        box-shadow: 0 5px 15px rgba(255, 77, 136, 0.4);
+    }
+
+    #yesBtn:hover {
+        transform: scale(1.1);
+        background: #ff1a66;
+    }
+
+    #noBtn {
+        padding: 8px 20px;
+        font-size: 14px;
+        background: #ffc0d9;
+        color: #ff0066;
+        position: absolute;
+    }
+
+    .message {
+        font-size: 24px;
+        color: #ff1a66;
+        margin-top: 20px;
+        display: none;
+    }
+
+    /* Floating hearts */
+    .heart {
+        position: absolute;
+        width: 20px;
+        height: 20px;
+        background: pink;
+        transform: rotate(45deg);
+        animation: float 6s infinite ease-in;
+        opacity: 0.6;
+    }
+
+    .heart::before,
+    .heart::after {
+        content: "";
+        width: 20px;
+        height: 20px;
+        background: pink;
+        border-radius: 50%;
+        position: absolute;
+    }
+
+    .heart::before {
+        top: -10px;
+        left: 0;
+    }
+
+    .heart::after {
+        left: -10px;
+        top: 0;
+    }
+
+    @keyframes float {
+        0% {
+            transform: translateY(100vh) rotate(45deg);
+            opacity: 1;
+        }
+        100% {
+            transform: translateY(-10vh) rotate(45deg);
+            opacity: 0;
+        }
+    }
+</style>
+</head>
+<body>
+
+<div class="container">
+    <h1>Will you be my Valentine Sem? 💖</h1>
+
+    <div class="buttons">
+        <button id="yesBtn">YES 💕</button>
+        <button id="noBtn">No</button>
+    </div>
+
+    <div class="message" id="loveMessage">
+        Sunday, 2am! 💞<br>
+        will be waiting to hold you in my arms...
+    </div>
+</div>
+
+<script>
+    const noBtn = document.getElementById("noBtn");
+    const yesBtn = document.getElementById("yesBtn");
+    const message = document.getElementById("loveMessage");
+
+    // Move No button randomly
+    noBtn.addEventListener("mouseover", function() {
+        const x = Math.random() * (window.innerWidth - 100);
+        const y = Math.random() * (window.innerHeight - 50);
+        noBtn.style.left = x + "px";
+        noBtn.style.top = y + "px";
+    });
+
+    // When Yes is clicked
+    yesBtn.addEventListener("click", function() {
+        message.style.display = "block";
+        yesBtn.style.display = "none";
+        noBtn.style.display = "none";
+    });
+
+    // Create floating hearts
+    function createHeart() {
+        const heart = document.createElement("div");
+        heart.classList.add("heart");
+        heart.style.left = Math.random() * 100 + "vw";
+        heart.style.animationDuration = (Math.random() * 3 + 3) + "s";
+        document.body.appendChild(heart);
+
+        setTimeout(() => {
+            heart.remove();
+        }, 6000);
+    }
+
+    setInterval(createHeart, 300);
+</script>
+
+</body>
+</html>
